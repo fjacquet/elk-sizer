@@ -30,6 +30,7 @@ npm run lint:fix    # Auto-fix
 ```
 
 Key style rules:
+
 - **Single quotes**, no semicolons
 - 2-space indentation
 - Trailing commas in multi-line objects/arrays
@@ -173,6 +174,7 @@ Namespaces and their source files:
 | `guide`       | `guide.json`       | GuideView sections         |
 
 Tooltip keys follow `{fieldKey}_tooltip` convention:
+
 ```json
 {
   "dailyIngest": "Daily Ingest Volume",

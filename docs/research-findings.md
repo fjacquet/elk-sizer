@@ -48,6 +48,7 @@ Engineers sizing Elasticsearch clusters for Dell on-premise infrastructure had n
 ### 2.1 Dell/Elastic PDFs Analysed
 
 **"Infrastructure Elastic Stack On-Premise Dell.pdf"** (31 pages, French)
+
 - On-premise Elastic deployment on PowerStore FC + PowerEdge
 - PowerEdge R760 (hot/warm): 2× Xeon Platinum 8460Y+, 64–256 GB RAM
 - PowerEdge R660 (master): 2× Xeon Gold 6430, 16–32 GB RAM
@@ -57,12 +58,14 @@ Engineers sizing Elasticsearch clusters for Dell on-premise infrastructure had n
 - Linux: XFS filesystem, `vm.swappiness=1`, `vm.max_map_count=262144`, `bootstrap.memory_lock=true`
 
 **"elasticsearch-sizing-and-capacity-planning.pdf"** (20 pages, Elastic official)
+
 - Node roles: Data = extreme storage / high memory, Master = low all
 - JVM heap rule: 50% of RAM, max 30 GB (tool uses 31 GB — exact compressed OOPs threshold)
 - Storage: SSD for hot, HDD for warm/frozen; DAS/SAN recommended; NAS explicitly discouraged
 - Architecture: Cluster → Node → Index → Shard → Segment → Document
 
 **"h19217-deploying-the-elastic-stack-with-searchable-snapshots-and-frozen-tier.pdf"** (20 pages, Dell ECS guide)
+
 - Two S3 buckets: `elastic-snapshots` (regular snapshots) + `elastic-frozendata` (frozen tier)
 - ILM: Hot (rollover at 100 GB/1 day) → Frozen (searchable snapshot on ecs-frozen-repo)
 - Index templates: `number_of_shards: 3`, `number_of_replicas: 1`
@@ -70,6 +73,7 @@ Engineers sizing Elasticsearch clusters for Dell on-premise infrastructure had n
 - Path-style S3 access required for ECS/PowerScale (`path_style_access = true`)
 
 **Elastic APM Storage Sizing Guide** (fetched from elastic.co)
+
 - ~1 KB per unsampled transaction, ~4 KB per span with 10 stack frames
 - 80–90% compression ratios observed in practice
 - Example: 100 txn/s for 1 hour ≈ 50 MB disk
@@ -174,6 +178,7 @@ SHARD_SIZE_TARGET_GB = 50
 ### 4.1 Why IOPS Matter
 
 Capacity alone does not guarantee performance. Elasticsearch generates high random read/write IOPS from:
+
 - Lucene segment merges (hot tier, indexing-heavy workloads)
 - Translog fsync (every 5 seconds by default)
 - Fielddata/doc-values access patterns (warm/cold query bursts)
@@ -195,6 +200,7 @@ searchIOPS    = concurrentSearches × SHARDS_PER_SEARCH × IOPS_PER_SHARD_SEARCH
 ```
 
 Practical rule of thumb (from Elastic webinar):
+
 - **1 GB/hour ingest → ~500–1,000 IOPS on hot nodes**
 - **Write amplification factor: 3–5×** for segment merges
 
@@ -351,6 +357,7 @@ Scale-out NAS with S3 Object Protocol. Path-style S3 access required.
 ### 6.2 Searchable Snapshots (Frozen Tier)
 
 Frozen tier allows querying data stored in S3 without downloading it entirely:
+
 - Two S3 repositories required: `elastic-snapshots` + `elastic-frozendata`
 - Path-style access required: `path_style_access = true`
 - Replicas not needed — object store handles durability
@@ -415,6 +422,7 @@ failback=immediate
 | VM_STORAGE_FACTOR | 0.86  | 14% storage overhead (VMDKs on PowerStore FC) |
 
 When VM deployment selected, the tool adjusts:
+
 ```
 adjustedNodeCount  = ceil(nodeCount / 0.78)    // +28% more nodes
 adjustedStorageGB  = storageGB / 0.86          // +16% more storage
@@ -484,6 +492,7 @@ Chose the same stack as the existing "raidy" project for consistency:
 ### 9.2 Engine Strategy Pattern
 
 Four independent pure-function engines with no React dependencies:
+
 1. **Storage engine** — per-tier capacity from ingest + retention
 2. **Cluster engine** — node count from memory:storage ratios
 3. **Hardware engine** — Dell model selection + BOM assembly
@@ -506,6 +515,7 @@ All state serialised to URL hash via LZ-String.
 ### 9.4 Static Data Files
 
 Dell hardware in static JSON — no API dependency, works offline:
+
 - `src/data/dell-servers.json`
 - `src/data/dell-powerstore.json`
 - `src/data/dell-powerscale.json`

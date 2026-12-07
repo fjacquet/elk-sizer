@@ -25,13 +25,16 @@ The engine activates the existing `searchRate` and `indexingRate` store fields. 
 ### IOPS model
 
 **Hot tier** (write + read):
+
 - Write IOPS: `(indexingRate × 1 KB / 1024) × 1024/4 × 4` (4 KB random writes, ×4 Lucene write amplification)
 - Read IOPS: `searchRate × 0.75 × (shards/nodes) × 20`
 
 **Warm tier** (read only):
+
 - Read IOPS: `searchRate × 0.20 × (shards/nodes) × 20`
 
 **Cold/Frozen** (object storage — excluded from SAN IOPS):
+
 - No SAN IOPS computed
 
 **Available IOPS**: sum of `PowerStore.maxIOPS × count` across all `bom.sanStorage` entries.
