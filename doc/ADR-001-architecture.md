@@ -13,6 +13,7 @@ We need a browser-based Elasticsearch cluster sizing tool for on-premise Dell in
 ### Technology Stack
 
 We chose the same stack as the raidy project for consistency:
+
 - **React 19 + TypeScript strict** for type-safe UI
 - **Zustand** for state management with URL persistence via LZ-String
 - **Tailwind CSS 4** for styling (dark mode default)
@@ -21,6 +22,7 @@ We chose the same stack as the raidy project for consistency:
 ### Architecture Pattern: Strategy + Engine
 
 We use four independent calculation engines following the strategy pattern:
+
 1. **Storage Engine** — Per-tier capacity: `daily * days * compression * replicas * watermark`
 2. **Cluster Engine** — Node sizing based on memory:storage ratios per tier
 3. **Hardware Engine** — Dell model selection using strategies (PowerStore, PowerScale, ECS)

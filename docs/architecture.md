@@ -127,6 +127,7 @@ Input: `StorageResult` + `memoryPerNode` + `jvmHeapOverride`
 Output: `ClusterResult` — node counts, JVM heap, shard counts per tier + infrastructure roles
 
 Key files:
+
 - `engines/cluster/index.ts` — orchestration, infrastructure node counts
 - `engines/cluster/helpers/nodeCalculator.ts` — per-tier data node sizing formula
 
@@ -136,6 +137,7 @@ Input: `ClusterResult` + `deploymentType` + `frozenBackend` + `serverModel` + `c
 Output: `HardwareResult` — `HardwareBOM`, rack units, cost estimate
 
 Key files:
+
 - `engines/hardware/index.ts` — BOM assembly
 - `engines/hardware/helpers/serverSelector.ts` — server + CPU selection logic
 - `engines/hardware/strategies/powerstoreStrategy.ts` — PowerStore unit count
@@ -180,6 +182,7 @@ Eight translation namespaces: `common`, `ingest`, `retention`, `performance`, `d
 Tooltip keys follow a `{key}_tooltip` convention — e.g., `dailyIngest_tooltip` in `ingest.json`.
 
 To add a new field:
+
 1. Add the key to `en/*.json`
 2. Add matching keys to `fr/*.json`, `de/*.json`, `it/*.json`
 3. The i18n config has `fallbackLng: 'en'` — untranslated keys fall back to English
