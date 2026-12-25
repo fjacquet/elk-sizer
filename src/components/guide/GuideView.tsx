@@ -96,7 +96,7 @@ export function GuideView() {
   )
 }
 
-const REPO = 'https://github.com/fjacquet/elk-sizer/blob/maincd'
+const REPO = 'https://github.com/fjacquet/elk-sizer/blob/main'
 
 const DOC_LINKS = [
   { label: 'User Guide', href: `${REPO}/docs/user-guide.md` },
