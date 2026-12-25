@@ -186,7 +186,7 @@ Tooltip keys follow `{fieldKey}_tooltip` convention:
 
 ## Deployment
 
-Deployment to GitHub Pages is automatic on push to `maincd`:
+Deployment to GitHub Pages is automatic on push to `main`:
 
 ```
 .github/workflows/deploy.yml  →  npm run build  →  dist/  →  GitHub Pages

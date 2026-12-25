@@ -290,15 +290,15 @@ export function AdvisorView() {
           {[
             {
               label: t('docUserGuide'),
-              href: 'https://github.com/fjacquet/elk-sizer/blob/maincd/docs/user-guide.md',
+              href: 'https://github.com/fjacquet/elk-sizer/blob/main/docs/user-guide.md',
             },
             {
               label: t('docSizingMethodology'),
-              href: 'https://github.com/fjacquet/elk-sizer/blob/maincd/docs/sizing-methodology.md',
+              href: 'https://github.com/fjacquet/elk-sizer/blob/main/docs/sizing-methodology.md',
             },
             {
               label: t('docHardwareReference'),
-              href: 'https://github.com/fjacquet/elk-sizer/blob/maincd/docs/hardware-reference.md',
+              href: 'https://github.com/fjacquet/elk-sizer/blob/main/docs/hardware-reference.md',
             },
           ].map((link) => (
             <a
