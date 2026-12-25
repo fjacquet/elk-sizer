@@ -1,4 +1,4 @@
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import { toast } from 'sonner'
 import type { CalculationResults } from '@/types/results'
 
